@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Hindustan United Sports Session Plans Under 12</title>
+    <link rel="icon" href="../favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" href="../assets/favicon.png" />
+    <!-- Montserrat & Open Sans Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #0d47a1; /* Sporty Royal Blue */
+            --primary-light: #1e88e5; /* Active Sky Blue */
+            --accent: #29b6f6; /* Cyan Glow */
+            --white: #ffffff;
+            --background: #f4f7fa; /* Clean light gray/blue */
+            --card-border: #e3f2fd;
+            --text-dark: #1a237e; /* Navy Deep Blue */
+            --text-muted: #5c6bc0;
+            --shadow: 0 4px 20px rgba(13, 71, 161, 0.08);
+            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background-color: var(--background);
+            color: var(--text-dark);
+            min-height: 100vh;
+            padding-bottom: 50px;
+        }
+
+        /* Premium Header Styling */
+        header {
+            background: linear-gradient(135deg, var(--primary), #0a2f6c);
+            color: var(--white);
+            padding: 40px 20px;
+            text-align: center;
+            width: 100%;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+            border-bottom: 5px solid var(--primary-light);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Background grid effect for sporty stadium feel */
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-image: radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+            background-size: 20px 20px;
+            opacity: 0.8;
+            pointer-events: none;
+        }
+
+        /* Native Vector SVG HU Logo Badge */
+        .logo-container {
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 15px auto;
+            position: relative;
+            background: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+            border: 3px solid var(--primary-light);
+            z-index: 2;
+        }
+
+        .club-badge {
+            width: 80px;
+            height: 80px;
+        }
+
+        h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.25);
+            z-index: 2;
+            position: relative;
+            color: var(--white);
+        }
+
+        .subtitle {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--accent);
+            opacity: 0.95;
+            z-index: 2;
+            position: relative;
+        }
+
+        /* Active Progress Bar Section */
+        .progress-wrapper {
+            width: 100%;
+            max-width: 800px;
+            margin: -25px auto 30px auto;
+            background: var(--white);
+            border-radius: 30px;
+            padding: 15px 25px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--card-border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: relative;
+            z-index: 10;
+        }
+
+        .progress-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            color: var(--primary);
+            margin-right: 15px;
+        }
+
+        .progress-bar-container {
+            flex-grow: 1;
+            height: 10px;
+            background-color: #e0e0e0;
+            border-radius: 5px;
+            overflow: hidden;
+            margin-right: 15px;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--primary-light), var(--accent));
+            border-radius: 5px;
+            transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .progress-percent {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1rem;
+            font-weight: 900;
+            color: var(--primary);
+            min-width: 45px;
+            text-align: right;
+        }
+
+        /* Interactive Grid Container */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 10px 0;
+        }
+
+        /* Clean Sporty Blue & White Compact Card Styling */
+        .session-card {
+            background-color: var(--white);
+            border-radius: 16px;
+            border: 1.5px solid var(--card-border);
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 140px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+            cursor: pointer;
+            overflow: hidden;
+            text-decoration: none;
+            color: var(--text-dark);
+            text-align: center;
+        }
+
+        /* Aesthetic highlight left accent bar */
+        .session-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; bottom: 0;
+            width: 6px;
+            background-color: var(--primary-light);
+            transition: var(--transition);
+        }
+
+        .session-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 10px 25px rgba(13, 71, 161, 0.15);
+            border-color: rgba(30, 136, 229, 0.3);
+            background: linear-gradient(135deg, var(--white), #f9fcff);
+        }
+
+        .session-card:hover::before {
+            background-color: var(--accent);
+            width: 8px;
+        }
+
+        /* Checkbox circle positioned in top right corner of the card */
+        .check-bubble {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            border: 2px solid #cfd8dc;
+            background: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            z-index: 5;
+        }
+
+        .check-bubble i {
+            color: var(--white);
+            font-size: 0.75rem;
+            transform: scale(0);
+            transition: var(--transition);
+        }
+
+        .session-card.completed {
+            border-color: #c8e6c9;
+            background-color: #fafdfa;
+        }
+
+        .session-card.completed::before {
+            background-color: #4caf50;
+        }
+
+        .session-card.completed .check-bubble {
+            background-color: #4caf50;
+            border-color: #4caf50;
+        }
+
+        .session-card.completed .check-bubble i {
+            transform: scale(1);
+        }
+
+        /* Clean Card Labels Only */
+        .session-num {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 900;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 5px;
+        }
+
+        .day-num {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            opacity: 0.95;
+            background: rgba(13, 71, 161, 0.05);
+            padding: 4px 14px;
+            border-radius: 20px;
+            display: inline-block;
+            margin-top: 5px;
+            transition: var(--transition);
+        }
+
+        .session-card:hover .day-num {
+            background: var(--primary-light);
+            color: var(--white);
+        }
+
+        /* Pitch Stopwatch Overlay Widget */
+        .floating-timer-btn {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            border-radius: 50%;
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            box-shadow: 0 4px 15px rgba(13, 71, 161, 0.4);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            cursor: pointer;
+            z-index: 99;
+            transition: var(--transition);
+        }
+
+        .floating-timer-btn:active {
+            transform: scale(0.9);
+        }
+
+        /* Interactive Timer Window */
+        .timer-modal {
+            position: fixed;
+            bottom: 100px;
+            right: 25px;
+            width: 320px;
+            background: var(--white);
+            border-radius: 24px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            border: 1px solid var(--card-border);
+            padding: 22px;
+            display: none;
+            z-index: 100;
+            animation: slideIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes slideIn {
+            from { transform: translateY(30px) scale(0.9); opacity: 0; }
+            to { transform: translateY(0) scale(1); opacity: 1; }
+        }
+
+        .timer-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            border-bottom: 1.5px solid var(--card-border);
+            padding-bottom: 8px;
+        }
+
+        .timer-header h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 800;
+            color: var(--primary);
+            text-transform: uppercase;
+        }
+
+        .close-timer {
+            cursor: pointer;
+            color: var(--text-muted);
+            transition: color 0.2s;
+        }
+
+        .close-timer:hover {
+            color: var(--primary);
+        }
+
+        .timer-display {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 900;
+            text-align: center;
+            color: var(--text-dark);
+            margin: 10px 0 18px 0;
+            letter-spacing: 1px;
+        }
+
+        .timer-controls {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+
+        .timer-btn {
+            padding: 8px 18px;
+            border-radius: 20px;
+            border: none;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.75rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-start {
+            background-color: #4caf50;
+            color: var(--white);
+        }
+
+        .btn-pause {
+            background-color: #ff9800;
+            color: var(--white);
+        }
+
+        .btn-reset {
+            background-color: #f44336;
+            color: var(--white);
+        }
+
+        .timer-presets {
+            display: flex;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .preset-btn {
+            flex-grow: 1;
+            padding: 6px;
+            font-size: 0.75rem;
+            border-radius: 8px;
+            border: 1px solid var(--card-border);
+            background: #fafafa;
+            color: var(--text-dark);
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .preset-btn:hover {
+            background: var(--primary-light);
+            color: var(--white);
+            border-color: var(--primary-light);
+        }
+
+        /* Footer styling */
+        footer {
+            margin-top: 60px;
+            padding: 30px 0;
+            text-align: center;
+            color: var(--text-muted);
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            border-top: 1.5px solid var(--card-border);
+        }
+
+        /* Responsive Breakpoints */
+        @media (max-width: 600px) {
+            header {
+                padding: 30px 15px;
+            }
+
+            .logo-container {
+                width: 80px;
+                height: 80px;
+                margin-bottom: 10px;
+            }
+
+            .club-badge {
+                width: 64px;
+                height: 64px;
+            }
+
+            h1 {
+                font-size: 1.45rem;
+            }
+
+            .subtitle {
+                font-size: 0.85rem;
+            }
+
+            .progress-wrapper {
+                width: 92%;
+                padding: 10px 15px;
+                margin-top: -15px;
+            }
+
+            .progress-title {
+                font-size: 0.7rem;
+            }
+
+            .progress-percent {
+                font-size: 0.85rem;
+            }
+
+            .grid-container {
+                grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+                width: 92%;
+                gap: 15px;
+            }
+
+            .session-card {
+                padding: 12px;
+                height: 120px;
+                border-radius: 12px;
+            }
+
+            .session-num {
+                font-size: 1.1rem;
+            }
+
+            .day-num {
+                font-size: 0.9rem;
+                padding: 2px 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Sporty Blue Stadium Header -->
+    <header>
+        <a href="../index.html" style="position:absolute;top:16px;left:18px;z-index:5;color:#fff;text-decoration:none;font-family:'Montserrat',sans-serif;font-weight:700;font-size:0.85rem;background:rgba(255,255,255,0.14);padding:8px 14px;border-radius:999px;border:1px solid rgba(255,255,255,0.25)">&larr; Back to Site</a>
+        <!-- Custom Vector Club Crest Logo -->
+        <div class="logo-container">
+            <img src="logo.png" alt="HU FC" class="club-badge" onerror="this.style.display='none'; document.getElementById('crestSVG').style.display='block';">
+            <svg id="crestSVG" viewBox="0 0 100 100" class="club-badge" style="display: none; width: 68px; height: 68px;">
+                <path d="M 50,5 C 20,5 12,30 12,55 C 12,85 50,95 50,95 C 50,95 88,85 88,55 C 88,30 80,5 50,5 Z" fill="#0d47a1" stroke="#29b6f6" stroke-width="4"></path>
+                <circle cx="50" cy="50" r="18" fill="#ffffff" stroke="#1e88e5" stroke-width="2.5"></circle>
+                <!-- Soccer ball details -->
+                <path d="M 37,42 L 43,36 M 63,42 L 57,36 M 50,68 L 50,59 M 32,50 L 40,50 M 68,50 L 60,50" stroke="#0d47a1" stroke-width="1.5"></path>
+                <polygon points="50,42 58,48 55,57 45,57 42,48" fill="#0d47a1"></polygon>
+                <!-- Stars -->
+                <polygon points="32,20 34,25 39,25 35,28 36,33 32,30 28,33 29,28 25,25 30,25" fill="#ffd54f"></polygon>
+                <polygon points="68,20 70,25 75,25 71,28 72,33 68,30 64,33 65,28 61,25 66,25" fill="#ffd54f"></polygon>
+                <!-- HU Monogram -->
+                <text x="50" y="80" font-family="'Montserrat', sans-serif" font-weight="900" font-size="14" fill="#ffffff" text-anchor="middle">HU FC</text>
+            </svg>
+        </div>
+        <h1>Hindustan United Sports</h1>
+        <div class="subtitle">Session Plans Under 12</div>
+    </header>
+
+    <!-- Interactive Progress Dashboard -->
+    <div class="progress-wrapper">
+        <div class="progress-title">Squad Progress</div>
+        <div class="progress-bar-container">
+            <div id="progressFill" class="progress-bar-fill"></div>
+        </div>
+        <div id="progressPercent" class="progress-percent">0%</div>
+    </div>
+
+    <!-- Daily Card Grid (Session 1, Session 2) -->
+    <main class="grid-container" id="grid">
+        <!-- Will be filled programmatically via JavaScript -->
+    </main>
+
+    <!-- Stopwatch Widget Toggle -->
+    <div class="floating-timer-btn" onclick="toggleTimer()">
+        <i class="fa-solid fa-stopwatch"></i>
+    </div>
+
+    <!-- Circular Timing Dashboard -->
+    <div class="timer-modal" id="timerModal">
+        <div class="timer-header">
+            <h3>Grid Timer</h3>
+            <span class="close-timer" onclick="toggleTimer()"><i class="fa-solid fa-xmark"></i></span>
+        </div>
+        <div class="timer-display" id="timerDisplay">10:00</div>
+        <div class="timer-controls">
+            <button class="timer-btn btn-start" id="startBtn" onclick="startTimer()">Start</button>
+            <button class="timer-btn btn-pause" id="pauseBtn" onclick="pauseTimer()" style="display:none;">Pause</button>
+            <button class="timer-btn btn-reset" onclick="resetTimer()">Reset</button>
+        </div>
+        <div class="timer-presets">
+            <button class="preset-btn" onclick="setPreset(5)">5m</button>
+            <button class="preset-btn" onclick="setPreset(10)">10m</button>
+            <button class="preset-btn" onclick="setPreset(15)">15m</button>
+            <button class="preset-btn" onclick="setPreset(20)">20m</button>
+        </div>
+    </div>
+
+    <!-- Footer block -->
+    <footer>
+        &copy; 2026 HINDUSTAN UNITED FC &bull; GRASSROOTS ACADEMY
+    </footer>
+
+    <!-- Interactive JavaScript Logic -->
+    <script>
+        const sessions = [{"day": 1, "filename": "FIFA_Session_Plan_Grassroots_037.pdf", "title": "Introduction to Ball Control & Agility", "theme": "Technical Mastery", "focus": "Familiarity with the ball using various parts of the foot."}, {"day": 2, "filename": "FIFA_Session_Plan_Grassroots_040.pdf", "title": "1v1 Dribbling and Boundary Escapes", "theme": "Technical Mastery", "focus": "Encouraging change of direction and shielding under pressure."}, {"day": 3, "filename": "FIFA_Session_Plan_Grassroots_044.pdf", "title": "Shooting Mechanics and Foot Placement", "theme": "Technical Mastery", "focus": "Striking the ball cleanly with the instep and laces."}, {"day": 4, "filename": "FIFA_Session_Plan_Grassroots_046.pdf", "title": "Coordination Obstacle Slaloms", "theme": "Technical Mastery", "focus": "Agility runs combined with multi-directional ball manipulation."}, {"day": 5, "filename": "FIFA_Session_Plan_Grassroots_049.pdf", "title": "Small-Sided Transition Games (3v3)", "theme": "Technical Mastery", "focus": "Rapid transitions between defending and attacking after shot."}, {"day": 6, "filename": "FIFA_Session_Plan_Grassroots_050.pdf", "title": "Basic Support Play & Creating Triangles", "theme": "Technical Mastery", "focus": "Fostering passing options and body positioning to receive."}, {"day": 7, "filename": "FIFA_Session_Plan_Grassroots_051.pdf", "title": "High-Frequency Touch Circuits", "theme": "Technical Mastery", "focus": "Maximizing rapid ball contact and close manipulation."}, {"day": 8, "filename": "FIFA_Session_Plan_Grassroots_052.pdf", "title": "Passing Accuracy and Gate Runs", "theme": "Technical Mastery", "focus": "Guiding weighted passes through narrow gates to teammates."}, {"day": 9, "filename": "FIFA_Session_Plan_Grassroots_053.pdf", "title": "Defensive Delays & 1v1 Stance", "theme": "Technical Mastery", "focus": "Teaching body posture, delay tactics, and jockeying."}, {"day": 10, "filename": "FIFA_Session_Plan_Grassroots_054.pdf", "title": "Introduction to Space Exploration", "theme": "Technical Mastery", "focus": "Encouraging players to scan and find unoccupied field grids."}, {"day": 11, "filename": "FIFA_Session_Plan_Grassroots_056.pdf", "title": "Receiving with an Open Body Stance", "theme": "Technical Mastery", "focus": "Fostering an open body profile to play forward quickly."}, {"day": 12, "filename": "FIFA_Session_Plan_Grassroots_057.pdf", "title": "Sequential Passing Grids", "theme": "Technical Mastery", "focus": "Executing progressive passing combinations in numbered orders."}, {"day": 13, "filename": "FIFA_Session_Plan_Grassroots_058.pdf", "title": "Agility Relays & Lateral Movements", "theme": "Technical Mastery", "focus": "Building multidirectional lateral speed without and with the ball."}, {"day": 14, "filename": "FIFA_Session_Plan_Grassroots_059.pdf", "title": "Target Box Possession Games", "theme": "Technical Mastery", "focus": "Circulating the ball inside a square with wide target targets."}, {"day": 15, "filename": "FIFA_Session_Plan_Grassroots_060.pdf", "title": "Creative 1v1 Feints and Tricks", "theme": "Technical Mastery", "focus": "Teaching drop steps, stepovers, and changes of pace to beat defenders."}, {"day": 16, "filename": "FIFA_Session_Plan_Grassroots_061.pdf", "title": "Two-Touch Quick Play Networks", "theme": "Tactical Combinations", "focus": "Circulating the ball quickly with a maximum of two touches."}, {"day": 17, "filename": "FIFA_Session_Plan_Grassroots_062.pdf", "title": "Numerical Overloads (3v1 and 3v2)", "theme": "Tactical Combinations", "focus": "Exploiting space when numbers-up and delaying when numbers-down."}, {"day": 18, "filename": "FIFA_Session_Plan_Grassroots_063-new.pdf", "title": "Passing Gates and Field Width", "theme": "Tactical Combinations", "focus": "Encouraging wide positioning to spread out opposing blocks."}, {"day": 19, "filename": "FIFA_Session_Plan_Grassroots_064 (1).pdf", "title": "Zonal Defensive Cover & Shifts", "theme": "Tactical Combinations", "focus": "Coordinating defensive movements to slide and cover spaces."}, {"day": 20, "filename": "FIFA_Session_Plan_Grassroots_064.pdf", "title": "Multi-Directional Possession Grids", "theme": "Tactical Combinations", "focus": "Protecting the ball while under multi-directional pressure."}, {"day": 21, "filename": "FIFA_Session_Plan_Grassroots_065.pdf", "title": "Finishing from Crosses & Winger Runs", "theme": "Tactical Combinations", "focus": "Crossing from wide positions and attacking space in the box."}, {"day": 22, "filename": "FIFA_Session_Plan_Grassroots_066.pdf", "title": "Midfield Build-up & Line Passing", "theme": "Tactical Combinations", "focus": "Connecting defenders with attackers through progressive line passes."}, {"day": 23, "filename": "FIFA_Session_Plan_Grassroots_067.pdf", "title": "Counter-Attacking at High Intensity", "theme": "Tactical Combinations", "focus": "Transitioning rapidly from defending to attacking on the break."}, {"day": 24, "filename": "FIFA_Session_Plan_Grassroots_068.pdf", "title": "Aerial Coordination, Volleys & Headers", "theme": "Tactical Combinations", "focus": "Developing safe timing and proper forehead/foot contact in the air."}, {"day": 25, "filename": "FIFA_Session_Plan_Grassroots_070 (1).pdf", "title": "Diagonal Support and Blindside Runs", "theme": "Tactical Combinations", "focus": "Creating diagonal passing angles behind the defensive line."}, {"day": 26, "filename": "FIFA_Session_Plan_Grassroots_070.pdf", "title": "4v4 Floating Match with Wingers", "theme": "Tactical Combinations", "focus": "Using neutral side-floaters to create overloads out wide."}, {"day": 27, "filename": "FIFA_Session_Plan_Grassroots_071.pdf", "title": "Positional Awareness in Small Grids", "theme": "Tactical Combinations", "focus": "Teaching spacing and role discipline in tight grids."}, {"day": 28, "filename": "FIFA_Session_Plan_Grassroots_072.pdf", "title": "Rapid Switch of Play Scenarios", "theme": "Tactical Combinations", "focus": "Moving the defensive block by shifting the ball rapidly side-to-side."}, {"day": 29, "filename": "FIFA_Session_Plan_Grassroots_074.pdf", "title": "Compact Defending in Middle Third", "theme": "Tactical Combinations", "focus": "Squeezing spaces in midfield to force turnovers and interceptions."}, {"day": 30, "filename": "FIFA_Session_Plan_Grassroots_075.pdf", "title": "High Pressing & Winning the Ball", "theme": "Tactical Combinations", "focus": "Coordinated front-line pressing to win the ball close to goal."}, {"day": 31, "filename": "FIFA_Session_Plan_Grassroots_077.pdf", "title": "Quick Turn and Shot Circuits", "theme": "Tactical Combinations", "focus": "Turning with the first touch and taking early shots at goal."}, {"day": 32, "filename": "FIFA_Session_Plan_Grassroots_078-new.pdf", "title": "Zonal Spatial Boundaries Game", "theme": "Tactical Combinations", "focus": "Navigating restricted zones to create structured attacking chains."}, {"day": 33, "filename": "FIFA_Session_Plan_Grassroots_081.pdf", "title": "Creating 2v1 Scenarios Out Wide", "theme": "Tactical Combinations", "focus": "Using overlapping fullback runs to unlock deep defensive shapes."}, {"day": 34, "filename": "FIFA_Session_Plan_Grassroots_082.pdf", "title": "Defensive Communication Systems", "theme": "Tactical Combinations", "focus": "Implementing clear vocal directives to organize the backline."}, {"day": 35, "filename": "FIFA_Session_Plan_Grassroots_085.pdf", "title": "Transitioning from GK to Attackers", "theme": "Tactical Combinations", "focus": "Executing playmaking from the backline using wide options."}, {"day": 36, "filename": "FIFA_Session_Plan_Grassroots_087.pdf", "title": "Match Realism: Imposed Touch Limits", "theme": "Game Realism & Match Play", "focus": "Forcing quick scanning and pre-decisions with touch constraints."}, {"day": 37, "filename": "FIFA_Session_Plan_Grassroots_089.pdf", "title": "Zonal Formation Matches (3-3-2)", "theme": "Game Realism & Match Play", "focus": "Teaching positional discipline across three distinct thirds."}, {"day": 38, "filename": "FIFA_Session_Plan_Grassroots_092.pdf", "title": "Target Zone Scenarios & Offside Intro", "theme": "Game Realism & Match Play", "focus": "Introducing tactical offside lines and attacking final zones."}, {"day": 39, "filename": "FIFA_Session_Plan_Grassroots_093.pdf", "title": "Multi-Goal Transition Tournaments", "theme": "Game Realism & Match Play", "focus": "Switching attacks between multiple wide goals on transition."}, {"day": 40, "filename": "FIFA_Session_Plan_Grassroots_094.pdf", "title": "Walking Football Spatial Discovery", "theme": "Game Realism & Match Play", "focus": "Slowing down play to appreciate spacing, shapes, and angles."}, {"day": 41, "filename": "FIFA_Session_Plan_Grassroots_096-new.pdf", "title": "Winners-Stay-On Small-Sided Game", "theme": "Game Realism & Match Play", "focus": "Fostering competitive excitement with continuous small-sided play."}, {"day": 42, "filename": "FIFA_Session_Plan_Grassroots_108.pdf", "title": "Game with Changing Team Sizes", "theme": "Game Realism & Match Play", "focus": "Adapting tactics dynamically as players are added or removed."}, {"day": 43, "filename": "FIFA_Session_Plan_Grassroots_110.pdf", "title": "Positional Rotation & Complete Play", "theme": "Game Realism & Match Play", "focus": "Fostering versatile development by rotating everyone through GK and striking."}, {"day": 44, "filename": "FIFA_Session_Plan_Grassroots_112-new.pdf", "title": "Four-Corner Target Possession", "theme": "Game Realism & Match Play", "focus": "Switching play to corner targets before launching a shot."}, {"day": 45, "filename": "FIFA_Session_Plan_Grassroots_139.pdf", "title": "Storyteller Cooperation Match", "theme": "Game Realism & Match Play", "focus": "Player-led refereeing and reporting positive peer behaviors."}];
+
+        // On Load initialization
+        window.addEventListener('DOMContentLoaded', () => {
+            renderGrid();
+            updateProgressBar();
+        });
+
+        // Dynamic Grid Renderer (Compact only showing Session X and Day X)
+        function renderGrid() {
+            const grid = document.getElementById('grid');
+            grid.innerHTML = '';
+
+            const completedList = getCompletedList();
+
+            sessions.forEach(s => {
+                const isCompleted = completedList.includes(s.day);
+                
+                const card = document.createElement('div');
+                card.className = `session-card ${isCompleted ? 'completed' : ''}`;
+                card.id = `card-${s.day}`;
+                
+                // Clicking triggers opening PDF and automatic check-off completion
+                card.onclick = (e) => {
+                    // Prevent trigger if clicking on checkbox circle directly
+                    if (e.target.closest('.check-bubble')) return;
+                    triggerPDFOpen(s.day, s.filename);
+                };
+
+                card.innerHTML = `
+                    <div class="check-bubble" onclick="toggleComplete(event, ${s.day})">
+                        <i class="fa-solid fa-check"></i>
+                    </div>
+                    <div class="session-num">Session ${s.day}</div>
+                    <div class="day-num">Day ${s.day}</div>
+                `;
+                
+                grid.appendChild(card);
+            });
+        }
+
+        // Open local PDF and auto-complete card
+        function triggerPDFOpen(day, filename) {
+            window.open(filename, '_blank');
+            
+            const completedList = getCompletedList();
+            if (!completedList.includes(day)) {
+                completedList.push(day);
+                saveCompletedList(completedList);
+                
+                const card = document.getElementById(`card-${day}`);
+                if (card) {
+                    card.classList.add('completed');
+                }
+                updateProgressBar();
+            }
+        }
+
+        // Interactive toggle checked status bubble
+        function toggleComplete(event, day) {
+            event.stopPropagation(); // Stop trigger PDF open on checkbubble click
+            
+            let completedList = getCompletedList();
+            const card = document.getElementById(`card-${day}`);
+            
+            if (completedList.includes(day)) {
+                completedList = completedList.filter(id => id !== day);
+                card.classList.remove('completed');
+            } else {
+                completedList.push(day);
+                card.classList.add('completed');
+            }
+            
+            saveCompletedList(completedList);
+            updateProgressBar();
+        }
+
+        // Helper local persistence routines
+        function getCompletedList() {
+            const data = localStorage.getItem('hufc_completed_sessions');
+            return data ? JSON.parse(data) : [];
+        }
+
+        function saveCompletedList(list) {
+            localStorage.setItem('hufc_completed_sessions', JSON.stringify(list));
+        }
+
+        // Progress bar updates
+        function updateProgressBar() {
+            const completed = getCompletedList().length;
+            const total = sessions.length;
+            const percent = total > 0 ? Math.round((completed / total) * 100) : 0;
+            
+            document.getElementById('progressFill').style.width = percent + '%';
+            document.getElementById('progressPercent').innerText = percent + '%';
+        }
+
+        // Local Stopwatch Widget Scripting
+        let timerInterval = null;
+        let timerSeconds = 600; // 10 minutes default
+
+        function toggleTimer() {
+            const modal = document.getElementById('timerModal');
+            modal.style.display = modal.style.display === 'block' ? 'none' : 'block';
+        }
+
+        function setPreset(minutes) {
+            pauseTimer();
+            timerSeconds = minutes * 60;
+            updateTimerDisplay();
+        }
+
+        function updateTimerDisplay() {
+            const min = Math.floor(timerSeconds / 60);
+            const sec = timerSeconds % 60;
+            document.getElementById('timerDisplay').innerText = 
+                `${min.toString().padStart(2, '0')}:${sec.toString().padStart(2, '0')}`;
+        }
+
+        function startTimer() {
+            if (timerInterval) return;
+            
+            document.getElementById('startBtn').style.display = 'none';
+            document.getElementById('pauseBtn').style.display = 'inline-block';
+            
+            timerInterval = setInterval(() => {
+                if (timerSeconds > 0) {
+                    timerSeconds--;
+                    updateTimerDisplay();
+                } else {
+                    clearInterval(timerInterval);
+                    timerInterval = null;
+                    document.getElementById('startBtn').style.display = 'inline-block';
+                    document.getElementById('pauseBtn').style.display = 'none';
+                    alert("Training drill timer completed!");
+                }
+            }, 1000);
+        }
+
+        function pauseTimer() {
+            clearInterval(timerInterval);
+            timerInterval = null;
+            document.getElementById('startBtn').style.display = 'inline-block';
+            document.getElementById('pauseBtn').style.display = 'none';
+        }
+
+        function resetTimer() {
+            pauseTimer();
+            timerSeconds = 600;
+            updateTimerDisplay();
+        }
+    </script>
+</body>
+</html>
