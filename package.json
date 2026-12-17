@@ -1,10 +1,18 @@
 {
-  "name": "hindustan-united-sports",
-  "version": "1.0.0",
+  "name": "hindustan-united",
   "private": true,
   "type": "module",
-  "description": "Hindustan United Sports academy site + 30-Day Training Program API",
-  "dependencies": {
-    "@neondatabase/serverless": "^0.10.4"
+  "workspaces": [
+    "client",
+    "server"
+  ],
+  "scripts": {
+    "dev": "concurrently -k -n api,web \"npm run dev -w server\" \"npm run dev -w client\"",
+    "build": "npm run build -w client",
+    "start": "npm start -w server",
+    "test": "npm test -w server"
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0"
   }
 }

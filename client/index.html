@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Hindustan United Sports | Football Academy in Vadodara</title>
+    <meta name="description" content="Football coaching in Vadodara for kids and adults. Licensed coaches, four grounds and a free trial session." />
+    <meta name="theme-color" content="#000080" />
+    <meta property="og:title" content="Hindustan United Sports | Football Academy in Vadodara" />
+    <meta property="og:description" content="Licensed coaches, four grounds and a free trial session." />
+    <meta property="og:image" content="https://hindustanunitedsports.in/photos/photo_04.webp" />
+    <link rel="icon" type="image/png" href="/assets/favicon.png" />
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+    <link rel="preload" as="image" href="/logo-white.webp" />
+    <style>
+      /* Opening logo animation. It lives here so it shows before the app has loaded. */
+      @property --sweep { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+      #intro { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; background: #000080; pointer-events: none; animation: intro-leave .6s 1.9s cubic-bezier(.7, 0, .2, 1) forwards; }
+      #intro div { position: relative; width: clamp(130px, 20vmin, 190px); aspect-ratio: 640 / 1030; }
+      #intro div > * { position: absolute; inset: 0; width: 100%; height: 100%; }
+      /* A plain shield first; the H, the U and the chakra are then uncovered on top of it. */
+      #intro i { background: #e4e6ea; -webkit-mask: url(/logo-white.webp) center / 100% 100%; mask: url(/logo-white.webp) center / 100% 100%; animation: intro-shield .5s cubic-bezier(.2, .8, .2, 1) both; }
+      #intro .h { clip-path: inset(33.5% 50% 0 0); animation: intro-h .5s .4s cubic-bezier(.3, .7, .2, 1) both; }
+      #intro .u { clip-path: inset(33.5% 0 0 50%); animation: intro-u .5s .52s cubic-bezier(.3, .7, .2, 1) both; }
+      #intro .chakra { clip-path: inset(0 0 66.5% 0); -webkit-mask: conic-gradient(from 270deg at 50% 32.4%, #000 var(--sweep), transparent 0); mask: conic-gradient(from 270deg at 50% 32.4%, #000 var(--sweep), transparent 0); animation: intro-sweep .7s .85s ease-in-out forwards; }
+      @keyframes intro-shield { from { transform: translateY(30%) scale(.9); opacity: 0; } }
+      @keyframes intro-h { from { clip-path: inset(100% 50% 0 0); } }
+      @keyframes intro-u { from { clip-path: inset(100% 0 0 50%); } }
+      @keyframes intro-sweep { to { --sweep: 180deg; } }
+      @keyframes intro-leave { to { transform: translateY(-100%); visibility: hidden; } }
+      @media (prefers-reduced-motion: reduce) { #intro { display: none; } }
+    </style>
+  </head>
+  <body>
+    <div id="intro" aria-hidden="true">
+      <div><i></i><img class="h" src="/logo-white.webp" alt="" /><img class="u" src="/logo-white.webp" alt="" /><img class="chakra" src="/logo-white.webp" alt="" /></div>
+    </div>
+    <script>if (location.pathname.startsWith('/admin')) document.getElementById('intro').remove();</script>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
