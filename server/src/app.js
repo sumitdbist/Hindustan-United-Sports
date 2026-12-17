@@ -2,20 +2,17 @@ import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import compression from 'compression';
 import express from 'express';
-import { rateLimit } from 'express-rate-limit';
 import helmet from 'helmet';
 import mongoose from 'mongoose';
 import { endSession, passwordMatches, requireAdmin, startSession } from './auth.js';
 import { config } from './config.js';
 import { Drill, PlanPlayer, Report, Trial, TRIAL_STATUSES } from './models.js';
+import { limit } from './rate-limit.js';
 
 const DRILLS_PER_PAGE = 24;
 const PLAN_DAYS = 28;
 const COOLDOWN_MS = 4 * 60 * 60 * 1000;
 
-const limit = (max, minutes, error) => rateLimit({
-  limit: max, windowMs: minutes * 60 * 1000, standardHeaders: 'draft-8', legacyHeaders: false, message: { error },
-});
 const str = (v) => (typeof v === 'string' ? v : '');
 const escapeRegex = (v) => v.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const planState = (p) => ({ id: p._id, name: p.name, completed_days: p.completedDays, last_completed_at: p.lastCompletedAt });
@@ -28,7 +25,7 @@ app.use(compression());
 
 const api = express.Router();
 api.use(express.json({ limit: '20kb' }));
-const formLimit = limit(10, 15, 'Too many requests. Wait a few minutes, or message us on WhatsApp.');
+const formLimit = limit('form', 10, 15, 'Too many requests. Wait a few minutes, or message us on WhatsApp.');
 
 api.get('/health', (req, res) => {
   const ok = mongoose.connection.readyState === 1;
@@ -110,7 +107,7 @@ api.post('/complete', async (req, res) => {
 });
 
 // ---- Player test reports (used by client/public/player-report.html) ----
-api.post('/save-report', limit(40, 15, 'Too many reports saved. Wait a few minutes.'), async (req, res) => {
+api.post('/save-report', limit('report', 40, 15, 'Too many reports saved. Wait a few minutes.'), async (req, res) => {
   const { player_name, age_group, position, test_date, ground, raw, scores } = req.body ?? {};
   const report = await Report.create({ player_name, age_group, position, test_date, ground, raw, scores });
   res.status(201).json({ id: report._id });
@@ -123,7 +120,7 @@ api.get('/get-report', async (req, res) => {
 });
 
 // ---- Admin ----
-api.post('/admin/login', limit(8, 15, 'Too many attempts. Try again in 15 minutes.'), (req, res) => {
+api.post('/admin/login', limit('login', 8, 15, 'Too many attempts. Try again in 15 minutes.'), (req, res) => {
   if (!passwordMatches(req.body?.password)) return res.status(401).json({ error: 'That password is not correct.' });
   startSession(res);
   res.json({ ok: true });
@@ -156,7 +153,7 @@ app.use('/api', api);
 // ---- Built website ----
 const dist = fileURLToPath(new URL('../../client/dist', import.meta.url));
 if (existsSync(dist)) {
-  app.use(express.static(dist));
+  app.use(express.static(dist, { extensions: ['html'] })); // /player-report also opens player-report.html
   app.get('/{*path}', (req, res) => res.sendFile('index.html', { root: dist }));
 }
 

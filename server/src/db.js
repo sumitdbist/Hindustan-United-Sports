@@ -16,7 +16,7 @@ export async function seedDrills() {
 
 export async function connect() {
   if (!config.mongoUri) throw new Error('Set MONGODB_URI, or use "npm run dev" for a local development database.');
-  await mongoose.connect(config.mongoUri);
+  await mongoose.connect(config.mongoUri, { serverSelectionTimeoutMS: 8000 });
   await Drill.init(); // The unique index must exist before drills are added.
   await seedDrills();
 }

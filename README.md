@@ -22,13 +22,17 @@ Trial bookings are at http://localhost:5173/admin. The development password is `
 
 ## Put it online
 
-It needs a host that runs Node.js (for example Render or Railway) and a MongoDB database (for example MongoDB Atlas).
+You need a MongoDB database (for example MongoDB Atlas, which has a free plan) and these settings on the host. See `.env.example`.
 
-1. Set `NODE_ENV=production`, `MONGODB_URI`, `ADMIN_PASSWORD` and `SESSION_SECRET` on the host. See `.env.example`.
-2. Build command: `npm install --include=dev && npm run build`
-3. Start command: `npm start`
+- `MONGODB_URI`
+- `ADMIN_PASSWORD`
+- `SESSION_SECRET`
 
-The server will not start in production until all of those are set.
+**Vercel:** `vercel.json` has everything else. Add the three settings under Project > Settings > Environment Variables, then redeploy. In MongoDB Atlas, allow network access from anywhere (`0.0.0.0/0`), because Vercel has no fixed address.
+
+**Any other Node.js host (Render, Railway):** also set `NODE_ENV=production`. Build command: `npm install --include=dev && npm run build`. Start command: `npm start`.
+
+Until the settings are in place, the pages open but bookings, drills, the 30-day plan and reports do not work.
 
 ## Tests
 

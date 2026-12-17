@@ -1,0 +1,19 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": "npm run build",
+  "outputDirectory": "client/dist",
+  "regions": ["bom1"],
+  "functions": {
+    "api/index.js": { "includeFiles": "server/data/**", "maxDuration": 30 }
+  },
+  "redirects": [
+    { "source": "/u12-sessions", "destination": "/u12-sessions/index.html", "permanent": false }
+  ],
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": "/api/index" },
+    { "source": "/30-day-plan", "destination": "/30-day-plan.html" },
+    { "source": "/player-report", "destination": "/player-report.html" },
+    { "source": "/(drills|admin)", "destination": "/index.html" }
+  ]
+}

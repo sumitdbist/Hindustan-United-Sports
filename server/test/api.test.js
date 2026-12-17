@@ -49,6 +49,13 @@ test('bookings need an admin login', async () => {
   assert.equal((await call(`/admin/trials/${id}`, { method: 'PATCH', cookie, body: { status: 'bogus' } })).status, 400);
 });
 
+test('login attempts are limited', async () => {
+  const statuses = [];
+  for (let i = 0; i < 9; i += 1) statuses.push((await call('/admin/login', { method: 'POST', body: { password: 'wrong' } })).status);
+  assert.equal(statuses[0], 401);
+  assert.equal(statuses.at(-1), 429);
+});
+
 test('drills filter, search and page; regex characters are safe', async () => {
   assert.equal((await call('/drills')).data.total, 254);
   assert.equal((await call('/drills?category=goalkeeper')).data.total, 20);
