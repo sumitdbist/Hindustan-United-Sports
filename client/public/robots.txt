@@ -1,0 +1,11 @@
+# Hindustan United Sports
+# Search engines and AI assistants are welcome to read the public pages.
+User-agent: *
+Allow: /
+Allow: /api/site
+Allow: /api/drills
+Allow: /api/photos/
+Disallow: /api/
+Disallow: /admin
+
+Sitemap: https://www.hindustanunitedsports.in/sitemap.xml

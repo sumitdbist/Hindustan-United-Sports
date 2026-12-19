@@ -1,7 +1,7 @@
 import { ArrowLeft, ArrowRight, ArrowUpRight, Barbell, ClipboardText, InstagramLogo, Pause, Phone, Play, WhatsappLogo } from '@phosphor-icons/react';
 import { useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
-import { COMMUNITY, drillCategories, grounds, guides, photo, pillars, programs, questions, welcome } from './content.js';
+import { COMMUNITY, aboutQuestions, drillCategories, grounds, guides, photo, pillars, programs, questions, welcome } from './content.js';
 import { useContact, useSite } from './site.jsx';
 import { api } from './api.js';
 import { Community, Events, Management, MiniKickers, Partner } from './Sections.jsx';
@@ -148,7 +148,7 @@ function Grounds() {
           <Go key={g.name} to={g.map} className={`ground${g.img ? '' : ' no-photo'}`} aria-label={`${g.name}, open in Google Maps`} title={g.address}>
             {g.img ? <img src={photo(g.img)} alt="" loading="lazy" /> : <img className="ground-crest" src="/logo-white.webp" alt="" loading="lazy" />}
             <span className="chip on-photo">{g.tag}</span>
-            <span className="ground-label"><span>{g.name}</span><span className="dot dark"><ArrowUpRight weight="bold" /></span></span>
+            <span className="ground-label"><span>{g.name}<small>{g.area}, Vadodara</small></span><span className="dot dark"><ArrowUpRight weight="bold" /></span></span>
           </Go>
         ))}
       </div>
@@ -306,6 +306,20 @@ function Questions() {
   );
 }
 
+function AboutQuestions() {
+  return (
+    <section className="questions wrap" id="faq">
+      <div>
+        <h2>Questions about Hindustan United Sports</h2>
+        <p className="lead">The short version of who we are, where we play and how to join.</p>
+      </div>
+      <div className="answers">
+        {aboutQuestions.map(([q, a], i) => <details key={q} name="about" open={i === 0}><summary><h3>{q}</h3></summary><p>{a}</p></details>)}
+      </div>
+    </section>
+  );
+}
+
 const GALLERY_SPEED = 40; // pixels per second
 
 function Gallery() {
@@ -313,7 +327,7 @@ function Gallery() {
   const strip = useRef(null);
   const held = useRef(false); // mouse over, finger down or keyboard focus
   const resumeAt = useRef(0); // lets a swipe or arrow click finish first
-  const [playing, setPlaying] = useState(() => !matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const [playing, setPlaying] = useState(() => typeof matchMedia === 'function' && !matchMedia('(prefers-reduced-motion: reduce)').matches);
 
   // The photos are rendered twice; jumping back by one full set is invisible.
   const setWidth = () => strip.current.children[gallery.length].offsetLeft - strip.current.children[0].offsetLeft;
@@ -416,6 +430,7 @@ export default function Home() {
           </div>
           <TrialForm program={program} onProgram={setProgram} />
         </section>
+        <AboutQuestions />
         <Partner />
       </main>
       <Footer />

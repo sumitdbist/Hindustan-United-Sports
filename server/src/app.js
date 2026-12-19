@@ -128,7 +128,7 @@ app.use('/api', api);
 const dist = fileURLToPath(new URL('../../client/dist', import.meta.url));
 if (existsSync(dist)) {
   app.use(express.static(dist, { extensions: ['html'] })); // /player-report also opens player-report.html
-  app.get('/{*path}', (req, res) => res.sendFile('index.html', { root: dist }));
+  app.get('/{*path}', (req, res) => res.sendFile(req.path.startsWith('/admin') ? 'admin.html' : 'index.html', { root: dist }));
 }
 
 app.use((err, req, res, next) => {

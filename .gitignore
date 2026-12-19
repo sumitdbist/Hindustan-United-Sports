@@ -6,3 +6,4 @@ dist
 HU LOGOS.pdf
 .env*
 !.env.example
+dist-ssr

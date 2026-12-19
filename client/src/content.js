@@ -7,6 +7,10 @@ export const INSTAGRAM = 'https://www.instagram.com/hindustanunitedacademy';
 export const MINI_KICKERS_INSTAGRAM = 'https://www.instagram.com/minikickersindia';
 export const COMMUNITY = 'https://chat.whatsapp.com/LN8f5nxmJlVF99zRgkyQpn';
 export const EMAIL = 'hindustanunitedsports@gmail.com';
+export const SITE_URL = 'https://www.hindustanunitedsports.in';
+// Official name first. The others are names people use for us; they feed the structured data, not the visible copy.
+export const BRAND = 'Hindustan United Sports';
+export const ALTERNATE_NAMES = ['HU', 'Hindustan United', 'HU Sports', 'Hindustan United Academy', 'Hindustan United Sports Academy', 'Hindustan United Sports Football Academy'];
 
 export const nav = [
   ['Community', '/#community'],
@@ -65,13 +69,13 @@ export const programs = [
 
 const map = (q) => `https://maps.google.com/?q=${encodeURIComponent(q)}`;
 export const grounds = [
-  { name: 'The Eclipse Sports-2', img: 'ground-eclipse', tag: 'Turf, floodlit', map: map('The Eclipse Sports-2 Vadodara') },
-  { name: 'Rosary High School Ground', img: 'ground-rosary', tag: 'Full field', map: map('Rosary High School Ground Vadodara') },
-  { name: 'Anand Vidya Vihar School Ground', img: 'ground-avv', tag: 'Training ground', map: map('Anand Vidya Vihar School Vadodara') },
-  { name: 'Strikers Game Arena', img: 'ground-strikers', tag: 'Premium turf, floodlit', map: map('Strikers Game Arena Vadodara') },
+  { name: 'The Eclipse Sports-2', area: 'New Alkapuri', img: 'ground-eclipse', tag: 'Turf, floodlit', map: map('The Eclipse Sports-2 Vadodara') },
+  { name: 'Rosary High School Ground', area: 'Pratapgunj', img: 'ground-rosary', tag: 'Full field', map: map('Rosary High School Ground Vadodara') },
+  { name: 'Anand Vidya Vihar School Ground', area: 'Harinagar', img: 'ground-avv', tag: 'Training ground', map: map('Anand Vidya Vihar School Vadodara') },
+  { name: 'Strikers Game Arena', area: 'Atladra', img: 'ground-strikers', tag: 'Premium turf, floodlit', map: map('Strikers Game Arena Vadodara') },
   // No photos yet for these two: the card shows the crest until one is added to client/public/photos.
-  { name: 'The Turf Terra (T3)', img: null, tag: 'Turf, floodlit', map: map('The Turf Terra T3 Sevasi Vadodara'), address: 'Gotri–Sevasi Road, beside Greenwoods Infinity, near Decathlon, Sevasi' },
-  { name: 'JSI Sports Arena', img: null, tag: 'Turf, floodlit', map: map('JSI Sports Arena Bhayli Vadodara'), address: 'Vibgyor School campus, Padra Road, Bhayli' },
+  { name: 'The Turf Terra (T3)', area: 'Sevasi', img: null, tag: 'Turf, floodlit', map: map('The Turf Terra T3 Sevasi Vadodara'), address: 'Gotri–Sevasi Road, beside Greenwoods Infinity, near Decathlon, Sevasi' },
+  { name: 'JSI Sports Arena', area: 'Bhayli', img: null, tag: 'Turf, floodlit', map: map('JSI Sports Arena Bhayli Vadodara'), address: 'Vibgyor School campus, Padra Road, Bhayli' },
 ];
 
 export const miniKickers = {
@@ -133,6 +137,19 @@ export const comingUp = {
   text: '5v5 weekend league for Under 8, Under 10 and Under 12, open to boys and girls from academies, clubs, schools and independent teams. Registrations close 20 December 2026.',
   until: '2026-12-21T00:00:00+05:30',
 };
+
+// Questions about the organisation, shown on the home page and used for the FAQ structured data.
+export const aboutQuestions = [
+  ['What is Hindustan United Sports?', 'Hindustan United Sports (HU) is a sports organisation in Vadodara, Gujarat. It has three parts: a sports community with regular games and events, a sports events and management team for corporate sports days, leagues and tournaments, and a football academy with licensed coaches at six grounds.'],
+  ['What does HU stand for?', 'HU is short for Hindustan United. The full name is Hindustan United Sports, and its football academy is the Hindustan United Sports Football Academy.'],
+  ['Where is Hindustan United Sports based?', 'In Vadodara, Gujarat. Sessions run at six grounds across the city: The Eclipse Sports-2 (New Alkapuri), Rosary High School Ground (Pratapgunj), Anand Vidya Vihar School Ground (Harinagar), Strikers Game Arena (Atladra), The Turf Terra (Sevasi) and JSI Sports Arena (Bhayli).'],
+  ['Does Hindustan United organise corporate sports events?', 'Yes. HU plans and runs corporate sports days, team-building games, inter-department and inter-company leagues, and tournaments in football, cricket, pickleball, volleyball, badminton and more. It also manages leagues and tournaments for clubs, sports venues, schools and community groups.'],
+  ['What ages does the football academy coach?', 'Mini Kickers is for children aged 4 to 9. The academy programmes are Junior Foundation (ages 5–9), Youth Development (ages 10–14), Elite & Competitive (ages 15 and over) and Strength & Conditioning (all ages).'],
+  ['Who are the coaches?', 'Sessions are led by AIFF C and D licence holders: Coach Shivam, head football coach, and Coach Karamveer, football coach.'],
+  ['How do I book a free trial session?', `Fill in the booking form on this page or message us on WhatsApp at ${PHONE}. Tell us the player's age and area, and we will suggest a programme and ground.`],
+  ['How do I join the HU sports community?', 'Join the HU Sports Community WhatsApp group from the link on this page. It is open to players of every age, parents, coaches and fans.'],
+  ['How do I contact Hindustan United Sports?', `Call or WhatsApp ${PHONE}, email ${EMAIL}, or message @hindustanunitedacademy on Instagram.`],
+];
 
 export const partners = [
   ['Corporates', 'Sports days, leagues and tournaments for your teams.'],
@@ -222,7 +239,7 @@ export const defaultSite = {
   contact: { phone: '+91 76228 56323', whatsapp: '917622856323', instagram: INSTAGRAM },
   hero: {
     title: 'Bringing Vadodara together through sport',
-    text: 'A growing sports community, sports events and leagues we run end to end, and a football academy with licensed coaches across six grounds.',
+    text: 'Hindustan United Sports (HU) is a sports community, a sports events team and a football academy, with licensed coaches across six grounds in Vadodara.',
     image: photo('photo_23'),
     imageAlt: 'A Hindustan United player takes the ball forward in front of a crowd',
   },

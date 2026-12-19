@@ -3,18 +3,66 @@
   "framework": null,
   "buildCommand": "npm run build",
   "outputDirectory": "client/dist",
-  "regions": ["bom1"],
+  "regions": [
+    "bom1"
+  ],
   "functions": {
-    "api/index.js": { "includeFiles": "server/data/**", "maxDuration": 30 }
+    "api/index.js": {
+      "includeFiles": "server/data/**",
+      "maxDuration": 30
+    }
   },
   "redirects": [
-    { "source": "/u12-sessions", "destination": "/u12-sessions/index.html", "permanent": false }
+    {
+      "source": "/u12-sessions",
+      "destination": "/u12-sessions/index.html",
+      "permanent": false
+    }
   ],
   "rewrites": [
-    { "source": "/api/(.*)", "destination": "/api/index" },
-    { "source": "/30-day-plan", "destination": "/30-day-plan.html" },
-    { "source": "/player-report", "destination": "/player-report.html" },
-    { "source": "/(drills|admin)", "destination": "/index.html" },
-    { "source": "/admin/:path*", "destination": "/index.html" }
+    {
+      "source": "/api/(.*)",
+      "destination": "/api/index"
+    },
+    {
+      "source": "/30-day-plan",
+      "destination": "/30-day-plan.html"
+    },
+    {
+      "source": "/player-report",
+      "destination": "/player-report.html"
+    },
+    {
+      "source": "/drills",
+      "destination": "/drills.html"
+    },
+    {
+      "source": "/admin",
+      "destination": "/admin.html"
+    },
+    {
+      "source": "/admin/:path*",
+      "destination": "/admin.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/admin(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/player-report(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    }
   ]
 }

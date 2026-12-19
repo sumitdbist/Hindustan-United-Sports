@@ -119,6 +119,8 @@ a:hover .dot svg, a:hover .big-dot svg { transform: translate(2px, -2px); }
 .ground > .chip { position: absolute; top: 12px; right: 12px; }
 .ground-label { position: absolute; inset: auto 8px 8px; display: flex; justify-content: space-between; align-items: flex-end; gap: 10px; min-height: 84px; padding: 14px; border-radius: 12px; background: rgb(20 24 30 / .5); backdrop-filter: blur(14px); font-size: 1.15rem; line-height: 1.2; }
 .ground-help { margin-top: 24px; color: var(--soft); }
+.ground-label small { display: block; margin-top: 4px; font-size: .85rem; opacity: .85; }
+.answers summary h3 { font: inherit; letter-spacing: inherit; }
 
 /* Tools */
 .tools { padding: 112px 0; }

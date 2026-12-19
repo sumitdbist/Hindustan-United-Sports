@@ -9,8 +9,9 @@ function cached() {
   try { return { ...defaultSite, ...JSON.parse(localStorage.getItem(CACHE)) }; } catch { return defaultSite; }
 }
 
-export function SiteProvider({ children }) {
-  const [site, setSite] = useState(cached);
+// `initial` is used when the page is built ahead of time on the server.
+export function SiteProvider({ children, initial }) {
+  const [site, setSite] = useState(() => initial ?? cached());
   useEffect(() => {
     fetch('/api/site')
       .then((r) => (r.ok ? r.json() : null))

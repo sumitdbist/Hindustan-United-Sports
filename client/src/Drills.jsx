@@ -70,7 +70,7 @@ export default function Drills() {
       <Nav solid />
       <main className="drills wrap">
         <h1>Football drills</h1>
-        <p className="lead">Choose a skill, open a drill and follow the steps.</p>
+        <p className="lead">254 free football drills from Hindustan United Sports, each with step-by-step instructions. Choose a skill, open a drill and follow the steps.</p>
         <div className="tabs" role="group" aria-label="Skill">
           <button className="chip" aria-pressed={!category} onClick={() => update({ category: '' })}>All</button>
           {drillCategories.map(([id, label]) => (
