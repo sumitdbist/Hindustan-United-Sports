@@ -9,16 +9,23 @@ export const COMMUNITY = 'https://chat.whatsapp.com/LN8f5nxmJlVF99zRgkyQpn';
 export const EMAIL = 'hindustanunitedsports@gmail.com';
 
 export const nav = [
-  ['Programs', '/#programs'],
-  ['Grounds', '/#grounds'],
-  ['Coaches', '/#coaches'],
-  ['Drills', '/drills'],
+  ['Community', '/#community'],
+  ['Events', '/#sports-management'],
+  ['Academy', '/#academy'],
+  ['Partner', '/#partner'],
+];
+
+// The three parts of Hindustan United Sports, shown under the main photo.
+export const pillars = [
+  { name: 'Sports community', id: 'community', img: 'photo_04', cta: 'Join the community', text: 'Regular games in football, cricket, pickleball, volleyball and badminton, plus camps, leagues and rides that bring families, schools and clubs together.' },
+  { name: 'Sports events and management', id: 'sports-management', img: 'photo_24', cta: 'Plan an event', text: 'Corporate sports days, inter-company leagues and tournaments for clubs, venues and schools, planned and run end to end.' },
+  { name: 'Football academy', id: 'academy', img: 'photo_16', cta: 'Explore the academy', text: 'Licensed coaching at six grounds across Vadodara, from Mini Kickers for the youngest to competitive players.' },
 ];
 
 export const welcome = [
   {
     title: 'Built on passion. Trained with precision.',
-    text: 'Hindustan United Sports is a Vadodara-based football coaching academy dedicated to developing complete footballers. We combine modern training methodologies, licensed coaching, and six professional grounds to give every player the platform they deserve.',
+    text: 'The Hindustan United Sports football academy is dedicated to developing complete footballers. We combine modern training methodologies, licensed coaching, and six professional grounds to give every player the platform they deserve.',
     left: { img: 'photo_01', tag: 'Training', text: 'Every touch counts' },
     right: { img: 'photo_07', tag: 'Team talk', text: 'Every session starts together' },
   },
@@ -214,8 +221,8 @@ export const gallery = [
 export const defaultSite = {
   contact: { phone: '+91 76228 56323', whatsapp: '917622856323', instagram: INSTAGRAM },
   hero: {
-    title: 'Where future footballers are built',
-    text: "Vadodara's premier football coaching academy. Train under licensed coaches across six professional grounds, from first kick to elite performance.",
+    title: 'Bringing Vadodara together through sport',
+    text: 'A growing sports community, sports events and leagues we run end to end, and a football academy with licensed coaches across six grounds.',
     image: photo('photo_23'),
     imageAlt: 'A Hindustan United player takes the ball forward in front of a crowd',
   },

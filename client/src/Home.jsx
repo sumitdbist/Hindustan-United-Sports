@@ -1,7 +1,7 @@
 import { ArrowLeft, ArrowRight, ArrowUpRight, Barbell, ClipboardText, InstagramLogo, Pause, Phone, Play, WhatsappLogo } from '@phosphor-icons/react';
 import { useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
-import { drillCategories, grounds, guides, photo, programs, questions, welcome } from './content.js';
+import { COMMUNITY, drillCategories, grounds, guides, photo, pillars, programs, questions, welcome } from './content.js';
 import { useContact, useSite } from './site.jsx';
 import { api } from './api.js';
 import { Community, Events, Management, MiniKickers, Partner } from './Sections.jsx';
@@ -33,10 +33,13 @@ function Hero() {
       <div className="hero-copy">
         <h1>{hero.title}</h1>
         {hero.text && <p>{hero.text}</p>}
-        <PillButton to="/#trial">Book a free trial</PillButton>
+        <div className="row">
+          <PillButton to={COMMUNITY}>Join the community</PillButton>
+          <PillButton to="/#sports-management" light>Plan an event</PillButton>
+        </div>
       </div>
       <div className="hero-card">
-        <p>Talk to<br />a coach</p>
+        <p>Talk to<br />our team</p>
         <div className="hero-contact">
           <Go to={whatsapp()} aria-label="WhatsApp"><WhatsappLogo weight="fill" /></Go>
           <Go to={instagram} aria-label="Instagram"><InstagramLogo /></Go>
@@ -44,6 +47,42 @@ function Hero() {
         </div>
       </div>
     </section>
+  );
+}
+
+function Pillars() {
+  return (
+    <section className="pillars wrap" aria-labelledby="pillars-title">
+      <div className="pillars-head">
+        <h2 id="pillars-title">Sport for everyone in Vadodara</h2>
+        <p className="lead">Hindustan United Sports is a sports community, an events team and a football academy. Play, compete, organise or learn: there is a place for you.</p>
+      </div>
+      <div className="pillar-grid">
+        {pillars.map((p) => (
+          <Go key={p.id} to={`/#${p.id}`} className="pillar">
+            <img src={photo(p.img)} alt="" loading="lazy" />
+            <span className="pillar-copy">
+              <strong>{p.name}</strong>
+              <span>{p.text}</span>
+              <span className="pillar-link">{p.cta}<span className="dot dark"><ArrowUpRight weight="bold" /></span></span>
+            </span>
+          </Go>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function AcademyHead() {
+  return (
+    <header className="academy-head wrap" id="academy">
+      <span className="crest-disc"><img src="/logo-white.webp" alt="" width="34" height="55" /></span>
+      <div>
+        <h2>Hindustan United Sports Football Academy</h2>
+        <p className="lead">Licensed coaches, a pathway for every age and six grounds across Vadodara. The first session is free.</p>
+      </div>
+      <PillButton to="/#trial">Book a free trial</PillButton>
+    </header>
   );
 }
 
@@ -313,7 +352,7 @@ function Gallery() {
   return (
     <section className="gallery" id="gallery">
       <div className="gallery-head wrap">
-        <h2>Moments from the academy</h2>
+        <h2>Moments from Hindustan United</h2>
         <div className="row">
           <button className="pause" aria-label={playing ? 'Pause photos' : 'Play photos'} onClick={() => setPlaying(!playing)}>
             {playing ? <Pause weight="fill" /> : <Play weight="fill" />}
@@ -343,7 +382,7 @@ export default function Home() {
   const [program, setProgram] = useState(programs[1].name);
   const { hash, key } = useLocation();
   useEffect(() => {
-    document.title = 'Hindustan United Sports | Football Academy in Vadodara';
+    document.title = 'Hindustan United Sports | Sports Community, Events and Football Academy in Vadodara';
     // `key` changes on every click, so clicking the same link twice scrolls again.
     if (hash) document.getElementById(hash.slice(1))?.scrollIntoView();
   }, [hash, key]);
@@ -352,17 +391,19 @@ export default function Home() {
       <main>
         <Announcement />
         <Hero />
+        <Pillars />
+        <Community />
+        <Management />
+        <Events />
+        <AcademyHead />
         <Welcome />
         <Programs onEnrol={setProgram} />
         <MiniKickers />
         <Grounds />
+        <Coaches />
         <Tools />
         <Plans />
         <Guides />
-        <Coaches />
-        <Events />
-        <Management />
-        <Community />
         <Questions />
         <Gallery />
         <section className="trial" id="trial">

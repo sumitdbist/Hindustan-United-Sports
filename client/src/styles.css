@@ -276,6 +276,27 @@ a:hover .dot svg, a:hover .big-dot svg { transform: translate(2px, -2px); }
 .bookings a { text-decoration: underline; text-underline-offset: 4px; }
 .bookings select { width: auto; min-height: 44px; padding: 8px 12px; }
 
+/* The three parts of Hindustan United, under the main photo */
+.pillars { padding: 88px 0 0; }
+.pillars-head { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: end; margin-bottom: 36px; }
+.pillars-head .lead { max-width: 50ch; }
+.pillar-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.pillar { position: relative; display: flex; align-items: flex-end; min-height: 520px; border-radius: var(--r-lg); overflow: hidden; color: var(--white); }
+.pillar > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: scale .4s; }
+.pillar:hover > img { scale: 1.03; }
+.pillar::after { content: ''; position: absolute; inset: 30% 0 0; background: linear-gradient(to top, rgb(0 0 60 / .92) 35%, transparent); }
+.pillar-copy { position: relative; z-index: 1; display: grid; gap: 12px; padding: 26px; }
+.pillar-copy strong { font-size: clamp(1.7rem, 2.4vw, 2.2rem); font-weight: 500; letter-spacing: -.03em; line-height: 1.08; }
+.pillar-copy > span:not(.pillar-link) { color: #dbe3f5; }
+.pillar-link { display: inline-flex; align-items: center; gap: 12px; justify-self: start; margin-top: 8px; padding: 5px 5px 5px 18px; border-radius: 99px; background: var(--white); color: var(--ink); font-size: .95rem; font-weight: 500; }
+.hero-copy .row { gap: 10px; }
+
+/* Academy introduction */
+.academy-head { display: grid; grid-template-columns: auto 1fr auto; gap: 28px; align-items: center; margin-top: 112px; padding: 32px; border-radius: var(--r-lg); background: var(--white); }
+.academy-head .crest-disc { margin: 0; }
+.academy-head h2 { font-size: clamp(1.9rem, 3vw, 2.8rem); }
+.academy-head .lead { margin-top: 10px; max-width: 56ch; }
+
 /* Shared title-and-line lists for the new sections */
 .points { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0 32px; list-style: none; padding: 0; }
 .points li { display: grid; align-content: start; gap: 4px; padding: 18px 0; border-top: 1px solid var(--line); }
@@ -369,6 +390,11 @@ a:hover .dot svg, a:hover .big-dot svg { transform: translate(2px, -2px); }
   .coach > div { padding: 4px 10px 14px; }
   .coach .chip { margin-bottom: 18px; }
   .kickers-top, .events-head, .manage-head, .community, .partner { grid-template-columns: 1fr; gap: 32px; }
+  .pillars-head { grid-template-columns: 1fr; gap: 16px; }
+  .pillar-grid { grid-template-columns: 1fr; }
+  .pillar { min-height: 380px; }
+  .academy-head { grid-template-columns: auto 1fr; }
+  .academy-head .pill-btn { grid-column: 1 / -1; justify-self: start; }
   .event-grid { grid-template-columns: 1fr 1fr; }
   .kickers .points { grid-template-columns: 1fr 1fr; }
   .event-figures { grid-template-columns: 1fr 1fr; }
@@ -421,6 +447,9 @@ a:hover .dot svg, a:hover .big-dot svg { transform: translate(2px, -2px); }
   .community-side { padding: 8px 8px 20px; }
   .footer-top { grid-template-columns: 1fr 1fr; }
   .footer nav[aria-label='Contact'] { grid-column: 1 / -1; }
+  .pillars { padding-top: 56px; }
+  .academy-head { grid-template-columns: 1fr; margin-top: 72px; padding: 24px 18px; gap: 18px; }
+  .academy-head .crest-disc { width: 64px; height: 64px; }
   .kickers .points { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) {

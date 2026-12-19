@@ -19,7 +19,7 @@ export function PillButton({ to, children, light, ...rest }) {
   );
 }
 
-const menuLinks = [...nav, ['Mini Kickers', '/#mini-kickers'], ['Events', '/#events'], ['Sports management', '/#sports-management'], ['Community', '/#community'], ['30-day plan', '/30-day-plan.html'], ['Gallery', '/#gallery'], ['Book a trial', '/#trial']];
+const menuLinks = [['Community', '/#community'], ['Sports events', '/#sports-management'], ['Past events', '/#events'], ['Football academy', '/#academy'], ['Mini Kickers', '/#mini-kickers'], ['Drills', '/drills'], ['Gallery', '/#gallery'], ['Partner with us', '/#partner'], ['Book a trial', '/#trial']];
 
 export function Nav({ solid }) {
   const [open, setOpen] = useState(false);
@@ -48,7 +48,7 @@ export function Nav({ solid }) {
           <input name="q" aria-label="Search drills" placeholder="Search drills" maxLength="60" />
           <button aria-label="Search"><MagnifyingGlass weight="bold" /></button>
         </form>
-        <PillButton to="/#trial">Book a trial</PillButton>
+        <PillButton to={COMMUNITY}>Join the community</PillButton>
         <button className="menu-btn" aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open} onClick={() => setOpen(!open)}>
           {open ? <X /> : <List />}
         </button>
@@ -68,6 +68,22 @@ export function Footer() {
     <footer className="footer">
       <div className="footer-top">
         <img src="/logo-white.webp" alt="Hindustan United crest" width="72" height="116" loading="lazy" />
+        <nav aria-label="What we do">
+          <h2>What we do</h2>
+          <Go to="/#community">Sports community</Go>
+          <Go to="/#sports-management">Sports events</Go>
+          <Go to="/#events">Past events</Go>
+          <Go to="/#academy">Football academy</Go>
+          <Go to="/#partner">Partner with us</Go>
+        </nav>
+        <nav aria-label="Academy">
+          <h2>Academy</h2>
+          <Go to="/#programs">Programs</Go>
+          <Go to="/#mini-kickers">Mini Kickers</Go>
+          <Go to="/#grounds">Grounds</Go>
+          <Go to="/#coaches">Coaches</Go>
+          <Go to="/#gallery">Gallery</Go>
+        </nav>
         <nav aria-label="Training tools">
           <h2>Train</h2>
           <Go to="/drills">Drill library</Go>
@@ -75,21 +91,6 @@ export function Footer() {
           <Go to="/30-day-plan.html">30-day plan</Go>
           <Go to="/u12-sessions/index.html">U-12 session plans</Go>
           <Go to="/player-report.html">Player test report</Go>
-        </nav>
-        <nav aria-label="Academy">
-          <h2>Academy</h2>
-          <Go to="/#programs">Programs</Go>
-          <Go to="/#grounds">Grounds</Go>
-          <Go to="/#coaches">Coaches</Go>
-          <Go to="/#gallery">Gallery</Go>
-        </nav>
-        <nav aria-label="What we do">
-          <h2>What we do</h2>
-          <Go to="/#mini-kickers">Mini Kickers</Go>
-          <Go to="/#sports-management">Sports management</Go>
-          <Go to="/#events">Events</Go>
-          <Go to="/#community">Community</Go>
-          <Go to="/#partner">Partner with us</Go>
         </nav>
         <nav aria-label="Contact">
           <h2>Contact</h2>
