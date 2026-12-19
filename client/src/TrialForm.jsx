@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { api } from './api.js';
-import { grounds, programs, whatsapp } from './content.js';
+import { grounds, programs } from './content.js';
+import { useContact } from './site.jsx';
 import { Go } from './ui.jsx';
 
 function Field({ name, label, error, as: Tag = 'input', children, ...rest }) {
@@ -15,6 +16,7 @@ function Field({ name, label, error, as: Tag = 'input', children, ...rest }) {
 
 export default function TrialForm({ program, onProgram }) {
   const [state, setState] = useState({ status: 'idle' });
+  const { whatsapp } = useContact();
   const fields = state.fields || {};
 
   const submit = async (e) => {

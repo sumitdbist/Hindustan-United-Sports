@@ -4,9 +4,9 @@ import compression from 'compression';
 import express from 'express';
 import helmet from 'helmet';
 import mongoose from 'mongoose';
-import { endSession, passwordMatches, requireAdmin, startSession } from './auth.js';
+import mountAdmin from './admin.js';
 import { config } from './config.js';
-import { Drill, PlanPlayer, Report, Trial, TRIAL_STATUSES } from './models.js';
+import { Drill, PlanPlayer, Report, Trial } from './models.js';
 import { limit } from './rate-limit.js';
 
 const DRILLS_PER_PAGE = 24;
@@ -119,33 +119,7 @@ api.get('/get-report', async (req, res) => {
   res.json(report);
 });
 
-// ---- Admin ----
-api.post('/admin/login', limit('login', 8, 15, 'Too many attempts. Try again in 15 minutes.'), (req, res) => {
-  if (!passwordMatches(req.body?.password)) return res.status(401).json({ error: 'That password is not correct.' });
-  startSession(res);
-  res.json({ ok: true });
-});
-api.post('/admin/logout', (req, res) => { endSession(res); res.json({ ok: true }); });
-
-api.get('/admin/trials', requireAdmin, async (req, res) => {
-  const status = TRIAL_STATUSES.includes(req.query.status) ? { status: req.query.status } : {};
-  const [trials, counts] = await Promise.all([
-    Trial.find(status).sort({ createdAt: -1 }).limit(200).lean(),
-    Trial.aggregate([{ $group: { _id: '$status', n: { $sum: 1 } } }]),
-  ]);
-  res.set('Cache-Control', 'no-store').json({ trials, counts: Object.fromEntries(counts.map((c) => [c._id, c.n])) });
-});
-
-api.patch('/admin/trials/:id', requireAdmin, async (req, res) => {
-  const trial = await Trial.findByIdAndUpdate(req.params.id, { status: str(req.body?.status) }, { runValidators: true, returnDocument: 'after' });
-  if (!trial) return res.status(404).json({ error: 'Booking not found.' });
-  res.json(trial);
-});
-
-api.delete('/admin/trials/:id', requireAdmin, async (req, res) => {
-  await Trial.findByIdAndDelete(req.params.id);
-  res.json({ ok: true });
-});
+mountAdmin(api);
 
 api.use((req, res) => res.status(404).json({ error: 'Not found.' }));
 app.use('/api', api);

@@ -1,7 +1,8 @@
 import { ArrowUpRight, InstagramLogo, List, MagnifyingGlass, Phone, WhatsappLogo, X } from '@phosphor-icons/react';
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { INSTAGRAM, nav, PHONE, PHONE_LINK, whatsapp } from './content.js';
+import { nav } from './content.js';
+import { useContact } from './site.jsx';
 
 // App pages use the router; the standalone .html tools and outside links are plain links.
 export function Go({ to, children, ...rest }) {
@@ -62,6 +63,7 @@ export function Nav({ solid }) {
 }
 
 export function Footer() {
+  const { whatsapp, phone, tel, instagram } = useContact();
   return (
     <footer className="footer">
       <div className="footer-top">
@@ -84,8 +86,8 @@ export function Footer() {
         <nav aria-label="Contact">
           <h2>Contact</h2>
           <Go to={whatsapp()}><WhatsappLogo /> WhatsApp</Go>
-          <a href={PHONE_LINK}><Phone /> {PHONE}</a>
-          <Go to={INSTAGRAM}><InstagramLogo /> Instagram</Go>
+          <a href={tel}><Phone /> {phone}</a>
+          <Go to={instagram}><InstagramLogo /> Instagram</Go>
         </nav>
       </div>
       <p>© {new Date().getFullYear()} Hindustan United Sports, Vadodara, Gujarat. Established 2024.</p>

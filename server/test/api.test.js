@@ -18,8 +18,8 @@ before(async () => {
 });
 after(async () => { server.close(); await mongoose.disconnect(); await mongo.stop(); });
 
-const call = async (path, { method = 'GET', body, cookie } = {}) => {
-  const res = await fetch(base + path, { method, headers: { 'Content-Type': 'application/json', ...(cookie && { cookie }) }, body: body && JSON.stringify(body) });
+const call = async (path, { method = 'GET', body, cookie, raw, type } = {}) => {
+  const res = await fetch(base + path, { method, headers: { 'Content-Type': type || 'application/json', ...(cookie && { cookie }) }, body: raw ?? (body && JSON.stringify(body)) });
   return { status: res.status, data: await res.json(), cookie: res.headers.get('set-cookie')?.split(';')[0] };
 };
 const trial = { playerName: 'Test Player', age: 11, phone: '98765 43210', program: 'Youth Development' };
@@ -47,13 +47,6 @@ test('bookings need an admin login', async () => {
   const id = data.trials[0]._id;
   assert.equal((await call(`/admin/trials/${id}`, { method: 'PATCH', cookie, body: { status: 'contacted' } })).data.status, 'contacted');
   assert.equal((await call(`/admin/trials/${id}`, { method: 'PATCH', cookie, body: { status: 'bogus' } })).status, 400);
-});
-
-test('login attempts are limited', async () => {
-  const statuses = [];
-  for (let i = 0; i < 9; i += 1) statuses.push((await call('/admin/login', { method: 'POST', body: { password: 'wrong' } })).status);
-  assert.equal(statuses[0], 401);
-  assert.equal(statuses.at(-1), 429);
 });
 
 test('drills filter, search and page; regex characters are safe', async () => {
@@ -88,4 +81,47 @@ test('a saved report opens again with the same numbers', async () => {
   const back = await call(`/get-report?id=${data.id}`);
   assert.equal(back.data.raw.sprint, 4.2);
   assert.equal((await call('/get-report?id=nope')).status, 404);
+});
+
+test('website settings: public read, validated admin save, photo upload', async () => {
+  const site = (await call('/site')).data;
+  assert.equal(site.coaches.length, 2);
+  assert.ok(site.gallery.length > 20);
+  assert.equal(site.passwordHash, undefined);
+  assert.equal((await call('/admin/site', { method: 'PATCH', body: { hero: site.hero } })).status, 401);
+
+  const { cookie } = await call('/admin/login', { method: 'POST', body: { password: 'test-password' } });
+  const bad = await call('/admin/site', { method: 'PATCH', cookie, body: { hero: { ...site.hero, image: 'https://evil.example/x.png' } } });
+  assert.equal(bad.status, 400);
+  const sneaky = await call('/admin/site', { method: 'PATCH', cookie, body: { passwordHash: 'x', passwordVersion: 99 } });
+  assert.equal(sneaky.status, 200);
+
+  assert.equal((await call('/admin/photos', { method: 'POST', cookie, type: 'image/png', raw: Buffer.from('<svg>not a photo</svg>') })).status, 400);
+  const png = Buffer.from('89504e470d0a1a0a0000000d4948445200000001000000010806000000', 'hex');
+  const up = await call('/admin/photos', { method: 'POST', cookie, type: 'image/png', raw: png });
+  assert.equal(up.status, 201);
+  const saved = await call('/admin/site', { method: 'PATCH', cookie, body: { gallery: [{ src: up.data.src, alt: 'New photo' }, ...site.gallery], announcement: { on: true, text: 'Summer camp' } } });
+  assert.equal(saved.data.gallery[0].src, up.data.src);
+  const img = await fetch(base.replace('/api', '') + up.data.src);
+  assert.equal(img.headers.get('content-type'), 'image/png');
+  assert.equal((await call('/site')).data.announcement.text, 'Summer camp');
+  assert.equal((await call('/admin/login', { method: 'POST', body: { password: 'test-password' } })).status, 200);
+});
+
+test('changing the password logs out old sessions', async () => {
+  const { cookie } = await call('/admin/login', { method: 'POST', body: { password: 'test-password' } });
+  assert.equal((await call('/admin/password', { method: 'POST', cookie, body: { current: 'nope', next: 'a-new-password-1' } })).status, 400);
+  assert.equal((await call('/admin/password', { method: 'POST', cookie, body: { current: 'test-password', next: 'short' } })).status, 400);
+  const changed = await call('/admin/password', { method: 'POST', cookie, body: { current: 'test-password', next: 'a-new-password-1' } });
+  assert.equal(changed.status, 200);
+  assert.equal((await call('/admin/overview', { cookie })).status, 401);
+  assert.equal((await call('/admin/overview', { cookie: changed.cookie })).status, 200);
+  assert.equal((await call('/admin/login', { method: 'POST', body: { password: 'test-password' } })).status, 401);
+});
+
+test('login attempts are limited', async () => {
+  const statuses = [];
+  for (let i = 0; i < 9; i += 1) statuses.push((await call('/admin/login', { method: 'POST', body: { password: 'wrong' } })).status);
+  assert.ok([401, 429].includes(statuses[0]));
+  assert.equal(statuses.at(-1), 429);
 });

@@ -1,7 +1,8 @@
 import { ArrowLeft, ArrowRight, ArrowUpRight, Barbell, ClipboardText, InstagramLogo, Pause, Phone, Play, WhatsappLogo } from '@phosphor-icons/react';
 import { useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
-import { coaches, drillCategories, gallery, grounds, guides, INSTAGRAM, PHONE_LINK, photo, programs, questions, welcome, whatsapp } from './content.js';
+import { drillCategories, grounds, guides, photo, programs, questions, welcome } from './content.js';
+import { useContact, useSite } from './site.jsx';
 import { api } from './api.js';
 import TrialForm from './TrialForm.jsx';
 import { Footer, Go, Nav, PillButton } from './ui.jsx';
@@ -15,22 +16,30 @@ function Arrows({ onMove, label }) {
   );
 }
 
+function Announcement() {
+  const { announcement } = useSite();
+  if (!announcement?.on || !announcement.text) return null;
+  return <p className="announce" role="status">{announcement.text}</p>;
+}
+
 function Hero() {
+  const { hero } = useSite();
+  const { whatsapp, instagram, tel } = useContact();
   return (
     <section className="hero" id="top">
-      <img className="hero-img" src={photo('photo_23')} alt="A Hindustan United player takes the ball forward in front of a crowd" fetchPriority="high" />
+      <img className="hero-img" src={hero.image} alt={hero.imageAlt || ''} fetchPriority="high" />
       <Nav />
       <div className="hero-copy">
-        <h1>Where future footballers are built</h1>
-        <p>Vadodara's premier football coaching academy. Train under licensed coaches across four professional grounds, from first kick to elite performance.</p>
+        <h1>{hero.title}</h1>
+        {hero.text && <p>{hero.text}</p>}
         <PillButton to="/#trial">Book a free trial</PillButton>
       </div>
       <div className="hero-card">
         <p>Talk to<br />a coach</p>
         <div className="hero-contact">
           <Go to={whatsapp()} aria-label="WhatsApp"><WhatsappLogo weight="fill" /></Go>
-          <Go to={INSTAGRAM} aria-label="Instagram"><InstagramLogo /></Go>
-          <a href={PHONE_LINK} aria-label="Call"><Phone weight="fill" /></a>
+          <Go to={instagram} aria-label="Instagram"><InstagramLogo /></Go>
+          <a href={tel} aria-label="Call"><Phone weight="fill" /></a>
         </div>
       </div>
     </section>
@@ -122,13 +131,14 @@ function Dial() {
 }
 
 function Tools() {
+  const { coaches } = useSite();
   return (
     <section className="tools wrap">
       <h2>Coaching that carries on after the session ends</h2>
       <div className="tools-grid">
         <Go to="/#coaches" className="tool-main">
           <img src={photo('photo_27')} alt="" loading="lazy" />
-          <span className="faces">{coaches.map((c) => <img key={c.name} src={photo(c.img)} alt="" />)}</span>
+          <span className="faces">{coaches.slice(0, 4).map((c) => <img key={c.name} src={c.image} alt="" />)}</span>
           <span className="tool-main-copy"><strong>Licensed coaches</strong>Train with AIFF C and D licence holders</span>
           <span className="big-dot"><ArrowUpRight /></span>
         </Go>
@@ -219,13 +229,14 @@ function Guides() {
 }
 
 function Coaches() {
+  const { coaches } = useSite();
   return (
     <section className="coaches wrap" id="coaches">
       <h2>Meet the coaches</h2>
       <div className="coach-grid">
         {coaches.map((c) => (
           <article key={c.name} className="coach">
-            <img src={photo(c.img)} alt={c.name} loading="lazy" />
+            <img src={c.image} alt={c.name} loading="lazy" />
             <div>
               <span className="chip">{c.licence}</span>
               <h3>{c.name}</h3>
@@ -240,6 +251,7 @@ function Coaches() {
 }
 
 function Questions() {
+  const { whatsapp } = useContact();
   return (
     <section className="questions wrap">
       <div>
@@ -257,6 +269,7 @@ function Questions() {
 const GALLERY_SPEED = 40; // pixels per second
 
 function Gallery() {
+  const { gallery } = useSite();
   const strip = useRef(null);
   const held = useRef(false); // mouse over, finger down or keyboard focus
   const resumeAt = useRef(0); // lets a swipe or arrow click finish first
@@ -317,8 +330,8 @@ function Gallery() {
         onFocus={(e) => { if (e.target.matches(':focus-visible')) held.current = true; }}
         onBlur={() => { held.current = false; }}
       >
-        {[...gallery, ...gallery].map(([name, alt], i) => (
-          <img key={i} src={photo(name)} alt={i < gallery.length ? alt : ''} loading="lazy" />
+        {[...gallery, ...gallery].map(({ src, alt }, i) => (
+          <img key={i} src={src} alt={i < gallery.length ? alt : ''} loading="lazy" />
         ))}
       </div>
     </section>
@@ -336,6 +349,7 @@ export default function Home() {
   return (
     <>
       <main>
+        <Announcement />
         <Hero />
         <Welcome />
         <Programs onEnrol={setProgram} />

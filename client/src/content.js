@@ -1,4 +1,4 @@
-// Most website wording lives here. Photos are in client/public/photos.
+// Most website wording lives here. Contact details, the main photo, gallery and coaches are edited in the admin panel. Photos are in client/public/photos.
 export const photo = (name) => `/photos/${name}.webp`;
 export const whatsapp = (text = "Hi, I'd like to book a free trial") => `https://wa.me/917622856323?text=${encodeURIComponent(text)}`;
 export const PHONE = '+91 76228 56323';
@@ -136,6 +136,20 @@ export const gallery = [
   ['photo_17', 'A player walking across the turf'],
   ['photo_06', 'Two teams lined up before a practice match'],
 ];
+
+// Starting values for everything the admin panel can change. The database copy wins once saved.
+export const defaultSite = {
+  contact: { phone: '+91 76228 56323', whatsapp: '917622856323', instagram: INSTAGRAM },
+  hero: {
+    title: 'Where future footballers are built',
+    text: "Vadodara's premier football coaching academy. Train under licensed coaches across four professional grounds, from first kick to elite performance.",
+    image: photo('photo_23'),
+    imageAlt: 'A Hindustan United player takes the ball forward in front of a crowd',
+  },
+  announcement: { on: false, text: '' },
+  gallery: gallery.map(([name, alt]) => ({ src: photo(name), alt })),
+  coaches: coaches.map(({ name, role, licence, bio, img }) => ({ name, role, licence, bio, image: photo(img) })),
+};
 
 export const drillCategories = [
   ['dribbling', 'Dribbling'], ['shooting', 'Shooting'], ['passing', 'Passing'], ['ball-control', 'Ball control'],

@@ -41,6 +41,49 @@ export const Trial = model('Trial', new Schema({
   status: { type: String, enum: TRIAL_STATUSES, default: 'new', index: true },
 }, { timestamps: true }).index({ createdAt: -1 }));
 
+const image = {
+  type: String,
+  match: [/^(\/photos\/[\w-]+\.webp|\/api\/photos\/[0-9a-f-]{36})$/, 'Choose a photo again.'],
+};
+
+// Photos uploaded in the admin panel. Kept small: the panel shrinks them before upload.
+export const Photo = model('Photo', new Schema({
+  _id: { type: String, default: randomUUID },
+  data: Buffer,
+  type: { type: String, enum: ['image/jpeg', 'image/png', 'image/webp'] },
+}, { timestamps: true }));
+
+// One document holds everything the admin panel can change on the website.
+export const Setting = model('Setting', new Schema({
+  _id: String,
+  contact: {
+    phone: { type: String, trim: true, maxlength: 30, match: [/^\+?[\d ()-]{8,20}$/, 'Enter a phone number, for example +91 76228 56323.'] },
+    whatsapp: { type: String, trim: true, match: [/^\d{10,15}$/, 'Enter the WhatsApp number with country code and digits only, for example 917622856323.'] },
+    instagram: { type: String, trim: true, maxlength: 200, match: [/^https:\/\/(www\.)?instagram\.com\/[\w.]+\/?$/, 'Enter the full Instagram link, for example https://www.instagram.com/hindustanunitedacademy'] },
+  },
+  hero: {
+    title: { type: String, trim: true, required: [true, 'Enter a headline.'], maxlength: [70, 'Keep the headline under 70 characters.'] },
+    text: { type: String, trim: true, maxlength: [220, 'Keep the text under 220 characters.'] },
+    image: { ...image, required: [true, 'Choose a main photo.'] },
+    imageAlt: { type: String, trim: true, maxlength: 160 },
+  },
+  announcement: {
+    on: Boolean,
+    text: { type: String, trim: true, maxlength: [140, 'Keep the announcement under 140 characters.'] },
+  },
+  gallery: { type: [{ _id: false, src: { ...image, required: true }, alt: { type: String, trim: true, maxlength: [160, 'Keep the description under 160 characters.'] } }], validate: [(v) => v.length <= 80, 'The gallery can hold up to 80 photos.'] },
+  coaches: { type: [{
+    _id: false,
+    name: { type: String, trim: true, required: [true, "Enter the coach's name."], maxlength: 60 },
+    role: { type: String, trim: true, maxlength: 60 },
+    licence: { type: String, trim: true, maxlength: 40 },
+    bio: { type: String, trim: true, maxlength: [300, 'Keep the description under 300 characters.'] },
+    image: { ...image, required: [true, 'Add a photo of the coach.'] },
+  }], validate: [(v) => v.length <= 12, 'Up to 12 coaches.'] },
+  passwordHash: String,
+  passwordVersion: { type: Number, default: 0 },
+}, { timestamps: true }));
+
 export const Drill = model('Drill', new Schema({
   slug: { type: String, unique: true, required: true },
   category: { type: String, index: true, required: true },
