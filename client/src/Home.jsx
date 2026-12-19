@@ -4,6 +4,7 @@ import { useLocation } from 'react-router-dom';
 import { drillCategories, grounds, guides, photo, programs, questions, welcome } from './content.js';
 import { useContact, useSite } from './site.jsx';
 import { api } from './api.js';
+import { Community, Events, Management, MiniKickers, Partner } from './Sections.jsx';
 import TrialForm from './TrialForm.jsx';
 import { Footer, Go, Nav, PillButton } from './ui.jsx';
 
@@ -101,12 +102,12 @@ function Programs({ onEnrol }) {
 function Grounds() {
   return (
     <section className="grounds" id="grounds">
-      <h2>Four grounds across Vadodara</h2>
+      <h2>Six grounds across Vadodara</h2>
       <p className="lead">Turf, school grounds and floodlit arenas, chosen for safety, quality and accessibility.</p>
       <div className="ground-grid">
         {grounds.map((g) => (
-          <Go key={g.name} to={g.map} className="ground" aria-label={`${g.name}, open in Google Maps`}>
-            <img src={photo(g.img)} alt="" loading="lazy" />
+          <Go key={g.name} to={g.map} className={`ground${g.img ? '' : ' no-photo'}`} aria-label={`${g.name}, open in Google Maps`} title={g.address}>
+            {g.img ? <img src={photo(g.img)} alt="" loading="lazy" /> : <img className="ground-crest" src="/logo-white.webp" alt="" loading="lazy" />}
             <span className="chip on-photo">{g.tag}</span>
             <span className="ground-label"><span>{g.name}</span><span className="dot dark"><ArrowUpRight weight="bold" /></span></span>
           </Go>
@@ -353,11 +354,15 @@ export default function Home() {
         <Hero />
         <Welcome />
         <Programs onEnrol={setProgram} />
+        <MiniKickers />
         <Grounds />
         <Tools />
         <Plans />
         <Guides />
         <Coaches />
+        <Events />
+        <Management />
+        <Community />
         <Questions />
         <Gallery />
         <section className="trial" id="trial">
@@ -370,6 +375,7 @@ export default function Home() {
           </div>
           <TrialForm program={program} onProgram={setProgram} />
         </section>
+        <Partner />
       </main>
       <Footer />
     </>

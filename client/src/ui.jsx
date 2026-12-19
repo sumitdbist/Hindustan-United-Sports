@@ -1,7 +1,7 @@
-import { ArrowUpRight, InstagramLogo, List, MagnifyingGlass, Phone, WhatsappLogo, X } from '@phosphor-icons/react';
+import { ArrowUpRight, EnvelopeSimple, InstagramLogo, List, MagnifyingGlass, Phone, UsersThree, WhatsappLogo, X } from '@phosphor-icons/react';
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { nav } from './content.js';
+import { COMMUNITY, EMAIL, nav } from './content.js';
 import { useContact } from './site.jsx';
 
 // App pages use the router; the standalone .html tools and outside links are plain links.
@@ -19,7 +19,7 @@ export function PillButton({ to, children, light, ...rest }) {
   );
 }
 
-const menuLinks = [...nav, ['30-day plan', '/30-day-plan.html'], ['Gallery', '/#gallery'], ['Book a trial', '/#trial']];
+const menuLinks = [...nav, ['Mini Kickers', '/#mini-kickers'], ['Events', '/#events'], ['Sports management', '/#sports-management'], ['Community', '/#community'], ['30-day plan', '/30-day-plan.html'], ['Gallery', '/#gallery'], ['Book a trial', '/#trial']];
 
 export function Nav({ solid }) {
   const [open, setOpen] = useState(false);
@@ -83,11 +83,21 @@ export function Footer() {
           <Go to="/#coaches">Coaches</Go>
           <Go to="/#gallery">Gallery</Go>
         </nav>
+        <nav aria-label="What we do">
+          <h2>What we do</h2>
+          <Go to="/#mini-kickers">Mini Kickers</Go>
+          <Go to="/#sports-management">Sports management</Go>
+          <Go to="/#events">Events</Go>
+          <Go to="/#community">Community</Go>
+          <Go to="/#partner">Partner with us</Go>
+        </nav>
         <nav aria-label="Contact">
           <h2>Contact</h2>
           <Go to={whatsapp()}><WhatsappLogo /> WhatsApp</Go>
           <a href={tel}><Phone /> {phone}</a>
           <Go to={instagram}><InstagramLogo /> Instagram</Go>
+          <Go to={COMMUNITY}><UsersThree /> Join our community</Go>
+          <a href={`mailto:${EMAIL}`}><EnvelopeSimple /> {EMAIL}</a>
         </nav>
       </div>
       <p>© {new Date().getFullYear()} Hindustan United Sports, Vadodara, Gujarat. Established 2024.</p>

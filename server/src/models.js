@@ -9,6 +9,8 @@ export const GROUNDS = [
   'Rosary High School Ground',
   'Anand Vidya Vihar School Ground',
   'Strikers Game Arena',
+  'The Turf Terra (T3)',
+  'JSI Sports Arena',
 ];
 export const TRIAL_STATUSES = ['new', 'contacted', 'booked', 'closed'];
 

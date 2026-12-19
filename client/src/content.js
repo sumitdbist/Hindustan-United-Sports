@@ -4,6 +4,9 @@ export const whatsapp = (text = "Hi, I'd like to book a free trial") => `https:/
 export const PHONE = '+91 76228 56323';
 export const PHONE_LINK = 'tel:+917622856323';
 export const INSTAGRAM = 'https://www.instagram.com/hindustanunitedacademy';
+export const MINI_KICKERS_INSTAGRAM = 'https://www.instagram.com/minikickersindia';
+export const COMMUNITY = 'https://chat.whatsapp.com/LN8f5nxmJlVF99zRgkyQpn';
+export const EMAIL = 'hindustanunitedsports@gmail.com';
 
 export const nav = [
   ['Programs', '/#programs'],
@@ -15,7 +18,7 @@ export const nav = [
 export const welcome = [
   {
     title: 'Built on passion. Trained with precision.',
-    text: 'Hindustan United Sports is a Vadodara-based football coaching academy dedicated to developing complete footballers. We combine modern training methodologies, licensed coaching, and four professional grounds to give every player the platform they deserve.',
+    text: 'Hindustan United Sports is a Vadodara-based football coaching academy dedicated to developing complete footballers. We combine modern training methodologies, licensed coaching, and six professional grounds to give every player the platform they deserve.',
     left: { img: 'photo_01', tag: 'Training', text: 'Every touch counts' },
     right: { img: 'photo_07', tag: 'Team talk', text: 'Every session starts together' },
   },
@@ -59,6 +62,76 @@ export const grounds = [
   { name: 'Rosary High School Ground', img: 'ground-rosary', tag: 'Full field', map: map('Rosary High School Ground Vadodara') },
   { name: 'Anand Vidya Vihar School Ground', img: 'ground-avv', tag: 'Training ground', map: map('Anand Vidya Vihar School Vadodara') },
   { name: 'Strikers Game Arena', img: 'ground-strikers', tag: 'Premium turf, floodlit', map: map('Strikers Game Arena Vadodara') },
+  // No photos yet for these two: the card shows the crest until one is added to client/public/photos.
+  { name: 'The Turf Terra (T3)', img: null, tag: 'Turf, floodlit', map: map('The Turf Terra T3 Sevasi Vadodara'), address: 'Gotri–Sevasi Road, beside Greenwoods Infinity, near Decathlon, Sevasi' },
+  { name: 'JSI Sports Arena', img: null, tag: 'Turf, floodlit', map: map('JSI Sports Arena Bhayli Vadodara'), address: 'Vibgyor School campus, Padra Road, Bhayli' },
+];
+
+export const miniKickers = {
+  body: [
+    'Mini Kickers is the youngest part of Hindustan United Sports. It is built for children aged 4–9 who are often full of energy and spending too long on screens.',
+    'We swap rigid drills for play. Every session builds agility, balance and coordination, then adds plenty of touches on the ball. Children make friends, learn to take turns and leave the pitch wanting to come back. We call it movement before mastery.',
+    'In September and October 2026 we ran the first Mini Kickers Football & Movement Camps: two-day camps at five grounds across Vadodara, with batches capped at 18 children per venue so every child gets coach attention. Every child who finished received a medal and a certificate of completion.',
+  ],
+  points: [
+    ['Agility, balance and coordination', 'Fun movement circuits that build confidence and motor skills.'],
+    ['Fun-first ball mastery', 'Lots of touches, no long queues.'],
+    ['Screen-free social play', 'New friends, teamwork and energy spent in a good way.'],
+    ['Small batches', 'A maximum of 18 children per camp venue.'],
+    ['Medal and certificate', 'For every child who completes the camp.'],
+  ],
+  grounds: ['Anand Vidya Vihar (Harinagar)', 'Strikers Game Arena (Atladra)', 'The Eclipse Sports-2 (New Alkapuri)', 'Rosary School Ground (Pratapgunj)', 'The Turf Terra (Sevasi)'],
+};
+
+export const management = {
+  points: [
+    ['Corporate events', 'Sports days, team-building games and employee tournaments in football, cricket, pickleball, volleyball, badminton and more.'],
+    ['Corporate leagues', 'Inter-department and inter-company leagues run over weeks, with fixtures, tables and a finals day.'],
+    ['League and tournament management', 'For clubs and sports venues, from format and fixtures to referees and results.'],
+    ['Venue partnerships', 'We help grounds and turfs fill their slots with leagues, coaching and events.'],
+    ['Registrations and communication', 'Entry forms, schedules and updates to every team.'],
+    ['On-ground operations', 'Officials, volunteers, equipment, medals, trophies and safety.'],
+    ['Branding and content', 'Event identity, posters, photos and reels, plus branding and activation for your sponsors.'],
+  ],
+};
+
+export const community = {
+  body: [
+    ['It starts on our grounds.', 'Every week, players train with us at six grounds across the city, from Atladra to New Alkapuri, Harinagar, Pratapgunj, Sevasi and Bhayli. Boys and girls, beginners and competitive players, train side by side.'],
+    ['It grows through events.', 'Kids’ camps, leagues, runs and cycling rides bring families, schools and local clubs together, and give people a reason to come back.'],
+    ['It keeps going with regular games.', 'We organise regular sporting games across different sports: pickleball, football, cricket, volleyball and badminton. Turn up, meet new people and play.'],
+    ['And it stays open.', 'Whether you play, coach, cheer from the sideline or run a ground, there is a place for you in the Hindustan United community.'],
+  ],
+  points: [
+    ['For children', 'Mini Kickers for the youngest, and academy programmes from age 5 upwards.'],
+    ['For parents', 'Screen-free weekends, proud moments and a community of families who value sport.'],
+    ['For schools and playgroups', 'Football camps and sports days at your campus.'],
+    ['For grounds, clubs and coaches', 'Partner with us to fill your pitches and grow the game.'],
+  ],
+};
+
+// Newest first. Only verified facts; see the content brief for what is still to confirm.
+export const events = [
+  { name: 'FootieFiesta Corporate Cup', when: 'December 2026', text: 'Office teams swap boardrooms for football boots in Vadodara’s corporate football tournament. The 2026 edition is set for December.' },
+  { name: 'Mini Kickers camps', when: 'Sept–Oct 2026', text: 'Two-day football and movement camps for 4 to 6 year olds at five grounds across Vadodara. Every child went home with a medal and a certificate.' },
+  { name: 'FootieFiesta Season 4', when: 'Sept–Oct 2026', text: 'Vadodara’s 5v5 interschool football tournament, and Gujarat’s first Net Zero football tournament, at The Turf Terra. Schools competed in Under 12, Under 14 and Under 18. DPS Kalali were crowned champions, with Bhavans School second and Anand Vidya Vihar School third.' },
+];
+export const eventFigures = [
+  ['4', 'seasons of FootieFiesta, Vadodara’s 5v5 interschool football tournament'],
+  ['5', 'Mini Kickers camp venues in Sept–Oct 2026'],
+];
+// Shown until the end of the closing day (India time), then hidden automatically.
+export const comingUp = {
+  name: 'FootieFiesta Junior League',
+  text: '5v5 weekend league for Under 8, Under 10 and Under 12, open to boys and girls from academies, clubs, schools and independent teams. Registrations close 20 December 2026.',
+  until: '2026-12-21T00:00:00+05:30',
+};
+
+export const partners = [
+  ['Corporates', 'Sports days, leagues and tournaments for your teams.'],
+  ['Schools and playgroups', 'Football camps and sports days at your campus.'],
+  ['Sports venues and clubs', 'Leagues, coaching batches and events at your ground.'],
+  ['Brands and sponsors', 'Visibility at our events and with our community.'],
 ];
 
 export const coaches = [
@@ -142,7 +215,7 @@ export const defaultSite = {
   contact: { phone: '+91 76228 56323', whatsapp: '917622856323', instagram: INSTAGRAM },
   hero: {
     title: 'Where future footballers are built',
-    text: "Vadodara's premier football coaching academy. Train under licensed coaches across four professional grounds, from first kick to elite performance.",
+    text: "Vadodara's premier football coaching academy. Train under licensed coaches across six professional grounds, from first kick to elite performance.",
     image: photo('photo_23'),
     imageAlt: 'A Hindustan United player takes the ball forward in front of a crowd',
   },
